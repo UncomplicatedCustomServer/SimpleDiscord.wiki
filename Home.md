@@ -17,7 +17,7 @@ Client client = new Client(new ClientConfig()
 });
 ```
 
-**Next:** [initial loop](#logging-in)
+**Next:** [logging in](#logging-in)
 
 ## Config
 The config allows you to decide what the lib should - or should'd - do.\
@@ -169,3 +169,21 @@ Needs to delete a message? `Message::Delete()`
 
 ### Get a child
 To get a child you can both use the `Get<Component name>()` function like `GetChannel(<long>)` from the `Guild` component or you can just iterate the list (`Guild::Channels::FirstOrDefault(ch => ch.Id == myBeautifulId)`)
+
+## Builders
+SimpleDiscord also offer some helper class -also called "builders"- to help you create some specific components to send.\
+At the moment these builders are available:
+- `AcionRowBuilder`
+- `ApplicationCommandBuilder`
+- `CommandOptionBuilder`
+- `EmbedBuilder`
+- `MessageBuilder`
+- `HttpMessageBuilder`
+- `ModalBuilder`
+
+## Name explaination
+`<component>` - base component\
+`Socket<component>` - socket component: it represents what do we expect to receive from Discord\
+`SocketSend<component>` - socket send component: it represents what does discord expect from us
+> [!NOTE]
+> To send data you'll always need a `SocketSend<component>` class
