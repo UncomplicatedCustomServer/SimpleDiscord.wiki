@@ -117,3 +117,55 @@ class MyBeautifulClass
     }
 }
 ```
+
+**Next:** [Using components](#using-components)
+
+## Using components
+**SimpleDiscord** handles every discord object as a "component".\
+So there will be a component for the Guilds, Channels, Threads, Roles, etc.\
+The hierarchy of the components it's the following
+```
+|
++- Guild
+|   |
+|   +- Channel (GuildChannel, GuildTextChannel, GuildVoiceChannel)
+|   |   |
+|   |   +- Message**
+|   |   |
+|   |   +- Thread (GuildThreadChannel)**
+|   |
+|   +- Thread (GuildThreadChannel)
+|   |   |
+|   |   +- Thread Member
+|   |
+|   +- Role [1]
+|   |
+|   +- Member* 
+|   |
+|   +- Member Presence
+|   |
+|   +- Command*
+|   |
+|   +- Emoji [1]
+|
++- User
+
+```
+So, if an element is under another one that means that **IT HAS THE RELATED INSTANCE INSIDE OF IT**!\
+Let's take `Message` as an example: you can do `Message::Channel::Guild` to get the guild - the same from `Member::Guild`!
+
+\* - Can be nullable by settings\
+\*\* - Only if `Channel` is `GuildTextChannel`\
+[1] - Don't have a `Guild` reference inside of them as they are not a standalone feature and every event that handle them has the `Guild` in the args!
+
+### Component-specific features
+Every feature is handled with a function from the more-related **component**.\
+For example, to react to a message with the emoji 👍 you have to do that from the `Message` component (`Message::React(<Emoji>)`)\
+Do you want to edit a channel? `Channel::Edit(<SocketSendChannel)`\
+Needs to delete a message? `Message::Delete()`\
+> [!TIP]
+> Most of the features that modify a Channel, a Message or a Member can be "motivated" with a string reason that will appear in the audit log by just inserting a string like `Message::Delete("it was horrible!")`!\
+> Just remember to check if the function that you want to use supports that!
+
+### Get a child
+To get a child you can both use the `Get<Component name>()` function like `GetChannel(<long>)` from the `Guild` component or you can just iterate the list (`Guild::Channels::FirstOrDefault(ch => ch.Id == myBeautifulId)`)
