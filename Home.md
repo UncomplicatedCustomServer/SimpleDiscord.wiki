@@ -162,7 +162,7 @@ Let's take `Message` as an example: you can do `Message::Channel::Guild` to get 
 Every feature is handled with a function from the more-related **component**.\
 For example, to react to a message with the emoji 👍 you have to do that from the `Message` component (`Message::React(<Emoji>)`)\
 Do you want to edit a channel? `Channel::Edit(<SocketSendChannel)`\
-Needs to delete a message? `Message::Delete()`\
+Needs to delete a message? `Message::Delete()`
 > [!TIP]
 > Most of the features that modify a Channel, a Message or a Member can be "motivated" with a string reason that will appear in the audit log by just inserting a string like `Message::Delete("it was horrible!")`!\
 > Just remember to check if the function that you want to use supports that!
